@@ -2,7 +2,7 @@
 
 A car rental booking system built as a Semester 5 (TY) college project in 2018. Customers browse cars, pick rental dates, add cars to a cart and confirm bookings. Admins manage the fleet and track bookings and revenue.
 
-**Live demo:** _add your URL here_
+**Live demo:** http://rent-karwalo.free.nf/
 
 **Demo customer login:** `demo1@example.com` / `123456789` (or register a new account)
 
