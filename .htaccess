@@ -1,0 +1,9 @@
+DirectoryIndex homepage.php index.php
+
+<FilesMatch "\.(sql|md|zip)$">
+    Require all denied
+</FilesMatch>
+
+<Files "config.php">
+    Require all denied
+</Files>
