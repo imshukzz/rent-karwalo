@@ -93,7 +93,7 @@ $bid=$key['car_id'];
 
 <td><figure class="image is-96x96"> <img src="<?php echo $key['car_img'] ?>" > </figure> <input type="file" id="<?php echo 'file'.$index ?>" name="file" disabled>   </td>
 
-<td><a href="" class="delete is-medium" onclick='rem("<?php echo $bid ?>")' style="background-color: red;" > <span><i class="fa-window-close"></i></span></a>
+<td><a href="javascript:void(0)" class="delete is-medium" onclick='rem("<?php echo $bid ?>")' style="background-color: red;" > <span><i class="fa-window-close"></i></span></a>
 
 
 </td>
@@ -196,9 +196,11 @@ if(document.getElementById('name'+a).disabled)
 	function rem(i)
 {
 
+if(!confirm("Delete car id "+i+"?"))
+return;
 $.post('remove_admin.php',{i:i},function(data){
-alert("Removed");
-
+alert($.trim(data)=="ok" ? "Removed" : "Could not remove car");
+window.location.reload();
 });
 }
 

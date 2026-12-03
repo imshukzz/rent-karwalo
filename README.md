@@ -4,6 +4,8 @@ A car rental booking system built as a Semester 5 (TY) college project in 2018. 
 
 **Live demo:** _add your URL here_
 
+**Demo customer login:** `demo1@example.com` / `123456789` (or register a new account)
+
 ## Features
 
 **Customer**

@@ -113,7 +113,10 @@ $_SESSION['id']=$bid;
     var dob=document.getElementById('dob').value;
     var dor=document.getElementById('dor').value;
 $.post('add_cart.php',{data:i,dob:dob,dor:dor},function(data){
-if(data=="n")
+data=$.trim(data);
+if(data=="d")
+alert("Please select a valid booking date and a later return date.");
+else if(data=="n")
 alert("Car not available on the specified dates.");
 else
 alert("Successfully added to cart.");

@@ -1,5 +1,6 @@
 <?php
 include 'connection.php';
+ob_clean();
 session_start();
 
 $bid=(int)($_POST['data'] ?? 0);
@@ -12,7 +13,7 @@ $isDate = function ($d) {
 };
 if (!$isDate($dob) || !$isDate($dor) || $dor <= $dob)
 {
-	echo "n";
+	echo "d";
 	exit;
 }
 $_POST['data'] = $bid;
@@ -23,8 +24,8 @@ $_POST['data'] = $bid;
 $aq=$na['quantity'];
 //echo $aq;
 
-$pq=$pdo->prepare("Select count(*) as c from booking where car_id=? and d_o_r between ? and ? and d_o_b between ? and ?");
-$pq->execute([$bid, $dob, $dor, $dob, $dor]);
+$pq=$pdo->prepare("Select count(*) as c from booking where car_id=? and d_o_b <= ? and d_o_r >= ? and status <> 'Cancelled'");
+$pq->execute([$bid, $dor, $dob]);
 $pfetch=$pq->fetch(PDO::FETCH_ASSOC);
 
 if($aq > $pfetch['c'])
